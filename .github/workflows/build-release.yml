@@ -106,7 +106,7 @@ jobs:
         run: |
           PREV=$(gh release view --json body -q .body 2>/dev/null | grep -oE 'source: [0-9a-f]{40}' | tail -n1 | cut -d' ' -f2 || true)
           [ -n "$PREV" ] || PREV=$(git tag --list 'v*' --sort=-v:refname | head -n1)
-          if [ -n "$PREV" ]; then RANGE="$PREV..HEAD"; HEADER="Changes since the previous release"; else RANGE="HEAD"; HEADER="Initial release"; fi
+          if [ -n "$PREV" ] && git cat-file -e "${PREV}^{commit}" 2>/dev/null; then RANGE="$PREV..HEAD"; HEADER="Changes since the previous release"; else RANGE="-n 20 HEAD"; HEADER="Recent changes"; fi
           {
             echo "## $HEADER"
             echo
