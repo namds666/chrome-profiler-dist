@@ -40,6 +40,12 @@ jobs:
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::version must match major.minor.patch"; exit 1; }
           [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::sha must be a 40-hex commit id"; exit 1; }
 
+      # A release without the sign-in config is `unconfigured`: it locks every user and the updater ships it.
+      - name: Check the sign-in secrets are set
+        run: |
+          [ "${{ secrets['CCM_AUTH_URL'] != '' && secrets['CCM_GOOGLE_CLIENT_ID'] != '' && secrets['CCM_GOOGLE_CLIENT_SECRET'] != '' }}" = true ] \
+            || { echo "::error::set CCM_AUTH_URL, CCM_GOOGLE_CLIENT_ID and CCM_GOOGLE_CLIENT_SECRET as repo secrets; a build without them locks every user out"; exit 1; }
+
       - name: Checkout private source
         uses: actions/checkout@v7
         with:
@@ -85,6 +91,10 @@ jobs:
           echo "SIGN_IDENTITY=$ID" >> "$GITHUB_ENV"
 
       - name: Package DMG
+        env:
+          CCM_AUTH_URL: ${{ secrets.CCM_AUTH_URL }}
+          CCM_GOOGLE_CLIENT_ID: ${{ secrets.CCM_GOOGLE_CLIENT_ID }}
+          CCM_GOOGLE_CLIENT_SECRET: ${{ secrets.CCM_GOOGLE_CLIENT_SECRET }}
         run: ./Scripts/dmg.sh release
 
       # The previous release body records its source commit; older releases
@@ -180,6 +190,9 @@ jobs:
       - name: Build exe
         env:
           CHROME_PROFILER_VERSION: ${{ env.VERSION }}
+          CCM_AUTH_URL: ${{ secrets.CCM_AUTH_URL }}
+          CCM_GOOGLE_CLIENT_ID: ${{ secrets.CCM_GOOGLE_CLIENT_ID }}
+          CCM_GOOGLE_CLIENT_SECRET: ${{ secrets.CCM_GOOGLE_CLIENT_SECRET }}
         run: cargo build --release
 
       - name: Upload exe to the release
