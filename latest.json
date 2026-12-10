@@ -1,7 +1,7 @@
 {
-  "version": "1.0.69",
-  "tag": "v1.0.69",
-  "dmg": "https://github.com/namds666/chrome-profiler-dist/releases/download/v1.0.69/ChromeProfiler.dmg",
-  "sha256": "42d6a3ad9ee4d26dcc030e86d33de0fe8931bfc60cde990cef459c73ea057994",
-  "page": "https://github.com/namds666/chrome-profiler-dist/releases/tag/v1.0.69"
+  "version": "1.0.73",
+  "tag": "v1.0.73",
+  "dmg": "https://github.com/namds666/chrome-profiler-dist/releases/download/v1.0.73/ChromeProfiler.dmg",
+  "sha256": "74d04d6b23afc666b4c3e0f40689b83f40fd1a126fb2c07f2cef46bf2d7a7843",
+  "page": "https://github.com/namds666/chrome-profiler-dist/releases/tag/v1.0.73"
 }
